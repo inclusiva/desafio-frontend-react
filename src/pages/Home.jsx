@@ -1,8 +1,49 @@
-import PlantImage from '../assets/Plant.png'
-import CowImage from '../assets/Cow.png'
+import { use, useState } from 'react'
+import { produtos } from '../../data'
 import '../css/Home.css'
+import ProductCard from '../components/productCard';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Product from './pages/Product';
+ 
+  const [produtosExibidos,setProdutosExibidos] = useState(produtos)
 
+  function filtrarCategoria(categoria) {
+    const produtosFiltrados = produtos.filter(produto => produto.categoria === categoria);
+    setProdutosExibidos(produtosFiltrados);
+}
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/product/:id" element={<Product />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
 export function Home() {
+ function Home() {
+  return <h1>Bem-vindo ao CoffeeEspresso!</h1>;
+}
+
+ 
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/product/:id" element={<Product />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+ 
+
   return (
     <>    
       <main>
@@ -18,78 +59,14 @@ export function Home() {
           <div className="container">
             <h2 className="products__title">Clássicos</h2>
             <div className="products__list">
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-01.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Espresso</h4>
-                <div className="product__tag">
-                  <img src={PlantImage} alt="planta" />
-                  <span>Vegano</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-02.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Americano</h4>
-                <div className="product__tag">
-                  <img src={PlantImage} alt="planta" />
-                  <span>Vegano</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="./product-03.png" alt="" />
-                <h3 className="products__list--price">R$ 8,00 <span>R$ 10,00</span></h3>
-                <h4 className="products__list--name">Café com leite</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-04.png" alt="" />
-                <h3 className="products__list--price">R$ 10,00</h3>
-                <h4 className="products__list--name">Cappuccino</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-05.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Latte</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-06.png" alt="" />
-                <h3 className="products__list--price">R$ 8,00 <span>R$ 10,00</span></h3>
-                <h4 className="products__list--name">Macchiato</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-07.png" alt="" />
-                <h3 className="products__list--price">R$ 8,00 <span>R$ 10,00</span></h3>
-                <h4 className="products__list--name">Mocha</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-08.png" alt="" />
-                <h3 className="products__list--price">R$ 8,00 <span>R$ 10,00</span></h3>
-                <h4 className="products__list--name">Irish Coffee</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
+              {produtosExibidos.filter(produto => produto.categoria ==="classicos").map((produto) => (
+
+                <ProductCard
+                  key={produto.id}
+                  {...produto}
+                />  
+              )
+            )}
             </div>
           </div>
         </section>
@@ -97,42 +74,14 @@ export function Home() {
           <div className="container">
             <h2 className="products__title">Gelados</h2>
             <div className="products__list">
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-09.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Cold Brew</h4>
-                <div className="product__tag">
-                  <img src={PlantImage} alt="planta" />
-                  <span>Vegano</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-10.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Frappuccino</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-11.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Café gelado com laranja e tônica</h4>
-                <div className="product__tag">
-                  <img src={PlantImage} alt="planta" />
-                  <span>Vegano</span>
-                </div>
-              </a>
-              <a href={`/product/1`} className="products__list--item">
-                <img src="/product-12.png" alt="" />
-                <h3 className="products__list--price">R$ 0,00 <span>R$ 0,00</span></h3>
-                <h4 className="products__list--name">Milk shake de café</h4>
-                <div className="product__tag">
-                  <img src={CowImage} alt="Lactose" />
-                  <span>Contém lactose</span>
-                </div>
-              </a>
+              {produtosExibidos.filter(produto => produto.categoria ==="gelados").map((produto) => (
+                
+                <ProductCard
+                  key={produto.id}
+                  {...produto}
+                />  
+                )
+              )}
             </div>
           </div>
         </section>
